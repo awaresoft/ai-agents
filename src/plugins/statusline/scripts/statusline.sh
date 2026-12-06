@@ -72,7 +72,7 @@ if [ -n "$TICKET" ]; then
 fi
 
 # --- logged-in account ---
-ACCT=$(jq -r '.oauthAccount.emailAddress // empty' "$HOME/.claude.json" 2>/dev/null)
+ACCT=$(jq -r '.oauthAccount.emailAddress // empty' "${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json" 2>/dev/null)
 [ -n "$ACCT" ] && segs+=("${DIM}${ACCT}${RESET}")
 
 out=""
@@ -80,7 +80,9 @@ for s in "${segs[@]}"; do out="${out:+$out$SEP}$s"; done
 
 # --- caveman / ponytail badges (latest installed version) ---
 for p in caveman ponytail; do
-  script=$(ls -d "$HOME/.claude/plugins/cache/$p/$p"/*/hooks/$p-statusline.sh 2>/dev/null | tail -1)
+  cache="$HOME/.claude/plugins/cache/$p/$p"
+  script=$(ls -d "$cache"/*/src/hooks/$p-statusline.sh 2>/dev/null | tail -1)
+  [ -z "$script" ] && script=$(ls -d "$cache"/*/hooks/$p-statusline.sh 2>/dev/null | tail -1)
   [ -n "$script" ] && badge=$(bash "$script" 2>/dev/null) && [ -n "$badge" ] && out="$out $badge"
 done
 
