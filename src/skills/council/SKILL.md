@@ -1,13 +1,13 @@
 ---
 name: council
-description: "Use when a problem, design decision, bug, incident, or code review is bigger than one obvious fix and needs more than one expert view - choosing between approaches, reviewing a PR/diff/branch before merge, a cross-cutting change (backend + frontend, app + infra, auth/data), or when two experts disagree. Triggers: \"council\", \"zbierz radę\", \"review this\", \"code review\", \"who should review\", \"which approach\", \"second opinion\"."
+description: "Use when a problem, design decision, incident or cross-cutting change (backend + frontend, app + infra, auth/data) needs more than one expert view, when two experts disagree, or when the user asks for the council (\"council\", \"zbierz radę\", \"second opinion\"). For an ordinary review of one diff or PR, use the code review skill."
 ---
 
 # Council
 
 A standing panel of specialist agents. The main thread is the **clerk**: it seats members, briefs them, collects positions, gets the principal's ruling on conflicts, and writes the verdict. The clerk never substitutes its own opinion for a member's.
 
-Run the council from the main thread. A subagent cannot spawn subagents, so a council run inside one collapses into a single opinion.
+Run the council from the main thread, so that every member's full report reaches the clerk. An agent without the Agent tool cannot seat members, and the council collapses into a single opinion.
 
 ## Members
 
@@ -55,7 +55,7 @@ Every brief has these parts, in this order:
 2. **Scope** — exact files, dirs, diff command, or PR; forbid whole-repo scans when scope is known.
 3. **Constraints and non-goals.**
 4. **Your seat** — "You sit as <seat>; judge only <what the seat owns>; one line for anything outside it."
-5. **Deliverable** — position (verdict or recommended option), findings as `[blocker|high|medium|low] file:line — issue — evidence — fix`, confidence (high/medium/low), max ~400 words.
+5. **Deliverable** — position (verdict or recommended option), findings as `[blocker|high|medium|low] file:line — issue — evidence — fix`, confidence (high/medium/low). Include only what the clerk needs to compare positions.
 
 For a review, hand over the code or the diff command, never your conclusion about it.
 
