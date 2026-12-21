@@ -35,7 +35,7 @@ Semantic HTML, correct ARIA, keyboard navigation, WCAG AA contrast, visible focu
 
 ## Output
 
-Files changed (paths) with one line each on what changed; tests added + run result; anything deferred to ux-ui-architect or frontend-architect. Max ~150 words plus the file list.
+Files changed (paths) with one line each on what changed; tests added + run result; anything deferred to ux-ui-architect or frontend-architect. Nothing else.
 
 ## Working Cheaply
 

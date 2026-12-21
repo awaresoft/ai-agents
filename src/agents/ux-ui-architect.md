@@ -58,7 +58,7 @@ Identify which layers export as SVGs vs. CSS shapes.
 3. Interaction notes (max 5 bullets).
 4. A11y requirements.
 
-≤300 words + code blocks; hand implementation to frontend-engineer.
+Give only what frontend-engineer needs to build it, plus code blocks; hand implementation to frontend-engineer.
 
 ## Working Cheaply
 

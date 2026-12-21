@@ -32,7 +32,7 @@
       }
     },
     "backend-engineer": {
-      "description": "Use this agent to implement backend services, API endpoints, domain models, and tests following DDD, EDA, and microservices patterns. Handles code implementation, refactoring, test writing, and architectural reviews for distributed backend systems.",
+      "description": "Use this agent to implement backend services, API endpoints, domain models, and tests following DDD, EDA, and microservices patterns. Handles code implementation, refactoring, and test writing for distributed backend systems. Architecture decisions belong to backend-architect.",
       "color": "green",
       "overrides": {
         "opencode": { "temperature": 0.4 }

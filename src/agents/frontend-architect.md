@@ -55,7 +55,7 @@ Return the design in your response: component boundaries, state placement (serve
 
 ## Output
 
-≤300 words unless multi-module. Decision first, then structure, state/data plan, handoff steps. No component implementations.
+Decision first, then structure, state/data plan, handoff steps: enough for frontend-engineer to start without questions. No component implementations.
 
 ## Working Cheaply
 
